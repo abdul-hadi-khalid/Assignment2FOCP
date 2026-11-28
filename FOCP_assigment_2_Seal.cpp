@@ -47,6 +47,27 @@ void displayAll(string dates[], string texts[], unsigned int seals[], unsigned i
 	}
 }
 
+bool verifyDiary(string dates[], string texts[], unsigned int seals[], unsigned int prevSeals[], int count) {
+	for (int i = 0; i < count; i++) {
+		// check (a): make the seal again
+		string combined = dates[i] + texts[i] + to_string(prevSeals[i]);
+		if (computeseal(combined) != seals[i]) {
+			cout << "FAIL at entry " << i + 1 << ": seal does not match the text (check a)" << endl;
+			return false;
+		}
+		// check (b): link to the entry before
+		unsigned int expectedPrev = 0;
+		if (i > 0)
+			expectedPrev = seals[i - 1];
+		if (prevSeals[i] != expectedPrev) {
+			cout << "FAIL at entry " << i + 1 << ": previous seal does not match (check b)" << endl;
+			return false;
+		}
+	}
+	cout << "Diary is OK. No tampering found." << endl;
+	return true;
+}
+
 int main() {
 	string dates[MAX];
 	string texts[MAX];
@@ -71,7 +92,7 @@ int main() {
 		cin.ignore(1000, '\n'); // remove the newline left by the choice
 		if (input == 1) {
 			string date, s;
-			cout << "DATE(DD-MM-YY):";
+			cout << "DATE(DD-MM-YY) (Enter without dashes):";
 			getline(cin, date);
 			cout << "Entry: ";
 			getline(cin, s); // reads the full line, including spaces
@@ -81,7 +102,10 @@ int main() {
 			displayAll(dates, texts, seals, prevSeals, count);
 		}
 		else if (input == 3) {
-
+		    if (count == 0){
+		        cout << "Diary Is Empty!" << endl;}
+	        else{
+		        verifyDiary(dates, texts, seals, prevSeals, count);}
 		}
 		else if (input == 4) {
 
