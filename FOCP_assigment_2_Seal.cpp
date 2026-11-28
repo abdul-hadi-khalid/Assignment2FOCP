@@ -71,7 +71,7 @@ int main() {
 		cin.ignore(1000, '\n'); // remove the newline left by the choice
 		if (input == 1) {
 			string date, s;
-			cout << "DATE(DD-MM-YY):";
+			cout << "DATE(DD-MM-YY) (Enter without dashes):";
 			getline(cin, date);
 			cout << "Entry: ";
 			getline(cin, s); // reads the full line, including spaces
