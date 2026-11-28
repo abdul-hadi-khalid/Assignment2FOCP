@@ -3,7 +3,7 @@
 using namespace std;
 
 const int MAX = 10;
-const unsigned int SEED = 40; // replace with the group seed (sum of last 4 digits of every member ID)
+const unsigned int SEED = 4503 + 3110 + 7754; // replace with the group seed (sum of last 4 digits of every member ID)
 
 unsigned int computeseal(string s, const unsigned int seed = SEED) {
 	unsigned long long seal = seed; // unsigned: overflow is well defined, 64 bits so the multiply does not overflow
