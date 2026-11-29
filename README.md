@@ -139,4 +139,3 @@ The report (PDF) holds the screenshots and the actual results.
 | Ahmed Zia | `verifyDiary()`, bug fixes, formatting, report, T1 testing |
 | Abdul Hadi | `tamperEntry()`, T2 to T4 testing, GitHub repository |
 
-Replace the letters with the full names of the members.
